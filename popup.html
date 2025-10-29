@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airplane Mode Academy</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header with Logo & Level -->
+    <header class="header">
+      <h1 class="logo">✈️ Airplane Mode Academy</h1>
+      <div class="level-badge" id="levelBadge">Beginner</div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="home">🏠 Home</button>
+      <button class="tab-btn" data-tab="games">🎮 Games</button>
+      <button class="tab-btn" data-tab="progress">📊 Progress</button>
+      <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+    </nav>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      <!-- HOME TAB -->
+      <div id="home" class="tab-pane active">
+        <div class="streak-banner" id="streakBanner">
+          🔥 <span id="streakCount">0</span> day streak!
+        </div>
+
+        <!-- AI Status Check -->
+        <div class="ai-status" id="aiStatus">
+          <div class="loading-spinner"></div>
+          <p>Checking AI availability...</p>
+        </div>
+
+        <!-- Activity Selection -->
+        <div class="activity-section" id="activitySection" style="display: none;">
+          <h2>Choose Your Activity</h2>
+          <div class="activity-grid" id="activityGrid">
+            <!-- Activities will be populated by JS -->
+          </div>
+        </div>
+
+        <!-- Activity Interface -->
+        <div class="activity-interface" id="activityInterface" style="display: none;">
+          <button class="back-btn" id="backBtn">← Back</button>
+
+          <h3 class="activity-title" id="activityTitle"></h3>
+          <p class="activity-instructions" id="activityInstructions"></p>
+
+          <!-- Image Display -->
+          <div class="image-container" id="imageContainer" style="display: none;">
+            <img id="activityImage" alt="Activity prompt image" />
+            <button class="upload-btn" id="uploadBtn">📷 Upload Your Own Image</button>
+            <input type="file" id="imageUpload" accept="image/*" style="display: none;" />
+          </div>
+
+          <!-- Input Mode Selector -->
+          <div class="input-mode-selector">
+            <button class="mode-btn active" id="speechModeBtn" data-mode="speech">
+              🎤 Speak
+            </button>
+            <button class="mode-btn" id="typeModeBtn" data-mode="type">
+              ⌨️ Type
+            </button>
+          </div>
+
+          <!-- Speech Input (Default) -->
+          <div class="speech-input-container" id="speechInputContainer">
+            <div class="audio-controls">
+              <button class="record-btn" id="recordBtn">
+                <span class="mic-icon">🎤</span>
+                <span class="btn-text">Start Speaking</span>
+              </button>
+              <div class="recording-indicator" id="recordingIndicator" style="display: none;">
+                <span class="pulse-dot"></span>
+                <span>Recording...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text Input (Alternative) -->
+          <div class="text-input-container" id="textInputContainer" style="display: none;">
+            <div class="text-input-wrapper">
+              <textarea
+                id="textInput"
+                placeholder="Type your description here... Practice your writing skills!"
+                rows="5"
+                maxlength="500"
+              ></textarea>
+              <div class="text-input-info">
+                <span id="charCount">0</span>/500 characters
+              </div>
+              <button class="submit-btn" id="submitTextBtn">
+                <span>✓ Submit</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Feedback Section -->
+          <div class="feedback-section" id="feedbackSection" style="display: none;">
+            <div class="score-reveal" id="scoreReveal">
+              <div class="score-circle">
+                <span class="score-value" id="scoreValue">0</span>
+                <span class="score-max">/100</span>
+              </div>
+            </div>
+
+            <div class="feedback-details">
+              <div class="transcription-box">
+                <h4>What you said:</h4>
+                <p id="transcriptionText"></p>
+              </div>
+
+              <div class="corrections-box" id="correctionsBox" style="display: none;">
+                <h4>✏️ Corrections:</h4>
+                <ul id="correctionsList"></ul>
+              </div>
+
+              <div class="vocabulary-box" id="vocabularyBox" style="display: none;">
+                <h4>📚 Vocabulary Suggestions:</h4>
+                <div id="vocabularyContent"></div>
+              </div>
+
+              <div class="strengths-box">
+                <h4>💪 Strengths:</h4>
+                <ul id="strengthsList"></ul>
+              </div>
+
+              <div class="improvements-box">
+                <h4>📈 Improvements:</h4>
+                <ul id="improvementsList"></ul>
+              </div>
+
+              <div class="encouragement-box">
+                <p id="encouragementText"></p>
+              </div>
+            </div>
+
+            <div class="feedback-actions">
+              <button class="btn-secondary" id="tryAgainBtn">Try Again</button>
+              <button class="btn-primary" id="nextActivityBtn">Next Activity</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAMES TAB -->
+      <div id="games" class="tab-pane">
+        <h2>Educational Games</h2>
+        <div class="games-grid" id="gamesGrid">
+          <!-- Games will be populated by JS -->
+        </div>
+
+        <!-- Game Interface -->
+        <div class="game-interface" id="gameInterface" style="display: none;">
+          <button class="back-btn" id="gameBackBtn">← Back</button>
+          <h3 id="gameTitle"></h3>
+          <div id="gameContent"></div>
+        </div>
+      </div>
+
+      <!-- PROGRESS TAB -->
+      <div id="progress" class="tab-pane">
+        <h2>Your Progress</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="totalActivities">0</div>
+            <div class="stat-label">Activities Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="averageScore">0</div>
+            <div class="stat-label">Average Score</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="currentStreak">0</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+        </div>
+
+        <div class="progress-bar-container">
+          <h3>Level Progress</h3>
+          <div class="progress-bar">
+            <div class="progress-fill" id="levelProgress"></div>
+          </div>
+          <p class="progress-text" id="progressText">0/3 activities until next level</p>
+        </div>
+
+        <div class="badges-section">
+          <h3>🏆 Achievements</h3>
+          <div class="badges-grid" id="badgesGrid">
+            <!-- Badges will be populated by JS -->
+          </div>
+        </div>
+
+        <div class="history-section">
+          <h3>Recent Activities</h3>
+          <div class="history-list" id="historyList">
+            <!-- History will be populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div id="settings" class="tab-pane">
+        <h2>Settings</h2>
+
+        <div class="settings-group">
+          <h3>Learning Level</h3>
+          <div class="level-selector">
+            <label class="level-option">
+              <input type="radio" name="level" value="beginner" id="levelBeginner">
+              <span class="level-label">
+                <strong>Beginner</strong>
+                <small>Simple vocabulary, basic grammar</small>
+              </span>
+            </label>
+            <label class="level-option">
+              <input type="radio" name="level" value="intermediate" id="levelIntermediate">
+              <span class="level-label">
+                <strong>Intermediate</strong>
+                <small>Varied tenses, descriptive language</small>
+              </span>
+            </label>
+            <label class="level-option">
+              <input type="radio" name="level" value="advanced" id="levelAdvanced">
+              <span class="level-label">
+                <strong>Advanced</strong>
+                <small>Idioms, analysis, complex expressions</small>
+              </span>
+            </label>
+          </div>
+          <p class="setting-note">💡 You can change this anytime. Auto-adjustment will override if enabled.</p>
+        </div>
+
+        <div class="settings-group">
+          <h3>Preferences</h3>
+          <label class="setting-item">
+            <input type="checkbox" id="soundEnabled" checked>
+            <span>Sound Effects</span>
+          </label>
+
+          <label class="setting-item">
+            <input type="checkbox" id="autoLevelUp" checked>
+            <span>Automatic Level Adjustment</span>
+          </label>
+          <p class="setting-note">⚙️ When enabled, your level adjusts based on performance (3 high/low scores).</p>
+        </div>
+
+        <div class="settings-group">
+          <h3>Data Management</h3>
+          <p class="setting-note">⚠️ Use these options to manage your stored data.</p>
+
+          <button class="btn-secondary" id="clearStorageBtn" style="margin-bottom: 12px; width: 100%;">
+            🗑️ Clear Browser Storage
+          </button>
+          <p class="setting-note" style="font-size: 12px; color: #666;">
+            Clears all cached data and localStorage. Your progress will be preserved.
+          </p>
+
+          <button class="btn-danger" id="resetDataBtn">
+            ⚠️ Reset All Data
+          </button>
+          <p class="setting-note" style="font-size: 12px; color: #666;">
+            Deletes all progress, settings, and achievements. Cannot be undone!
+          </p>
+        </div>
+
+        <div class="settings-group">
+          <h3>About</h3>
+          <p class="about-text">
+            Airplane Mode Academy v1.0.1<br>
+            Learn English offline with AI-powered activities.<br>
+            No internet required!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/ai-engine.js"></script>
+  <script src="js/audio-capture.js"></script>
+  <script src="js/image-handler.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/difficulty-adapter.js"></script>
+  <script src="js/activities.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>

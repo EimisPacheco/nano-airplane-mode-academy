@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Airplane Mode Academy",
+  "version": "1.0.0",
+  "description": "Learn English offline with AI-powered voice and image activities",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "tabs"
+  ],
+  "icons": {
+    "16": "assets/images/icons/icon16.png",
+    "48": "assets/images/icons/icon48.png",
+    "128": "assets/images/icons/icon128.png"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "action": {
+    "default_title": "Open Airplane Mode Academy"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
